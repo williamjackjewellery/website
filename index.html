@@ -1189,10 +1189,10 @@
     display: grid; grid-auto-flow: column;
     grid-template-rows: auto;
     grid-auto-columns: 300px;
-    gap: 22px; overflow-x: auto; padding-bottom: 20px;
+    gap: 22px; overflow-x: auto; overflow-y: hidden; padding-bottom: 20px;
     scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
   }
   .gallery-grid > .gallery-item { scroll-snap-align: start; }
   .gallery-grid::-webkit-scrollbar { height: 0px; }
