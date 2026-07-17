@@ -1237,6 +1237,19 @@
   .ring-nav:hover { background: var(--white); transform: translateY(-50%) scale(1.12); box-shadow: 0 6px 16px rgba(43,71,128,0.25); }
   .ring-nav.prev { left: 12px; }
   .ring-nav.next { right: 12px; }
+
+  /* Gallery navigation arrows to scroll between rings */
+  .gallery-nav {
+    display: flex; gap: 16px; justify-content: center; margin-top: 30px; position: relative; z-index: 2;
+  }
+  .gallery-arrow {
+    width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--blue); color: var(--white); display: flex; align-items: center; justify-content: center;
+    font-size: 24px; line-height: 1; transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(67,103,170,0.25);
+  }
+  .gallery-arrow:hover { background: rgba(67,103,170,0.9); transform: scale(1.1); box-shadow: 0 6px 16px rgba(67,103,170,0.35); }
+  .gallery-arrow:disabled { background: rgba(67,103,170,0.3); cursor: not-allowed; transform: none; box-shadow: 0 2px 8px rgba(67,103,170,0.1); }
   .ring-dots { position: absolute; top: 14px; bottom: auto; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: 6px; pointer-events: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55)); }
   .ring-dots .dot {
     width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5);
@@ -1693,6 +1706,10 @@
         <div class="overlay"><span class="tag">Wedding band</span><span class="caption">18ct gold, hidden birthstones</span></div>
       </div>
     </div>
+    <div class="gallery-nav">
+      <button class="gallery-arrow prev" aria-label="Previous ring">&#8249;</button>
+      <button class="gallery-arrow next" aria-label="Next ring">&#8250;</button>
+    </div>
   </div>
 </section>
 
@@ -1856,6 +1873,16 @@
     if (slides) slides.addEventListener('click', () => show(idx + 1));
     show(0);
   });
+
+  // Gallery navigation arrows to scroll between rings
+  const galleryGrid = document.getElementById('galleryGrid');
+  const prevArrow = document.querySelector('.gallery-arrow.prev');
+  const nextArrow = document.querySelector('.gallery-arrow.next');
+  if (galleryGrid && prevArrow && nextArrow) {
+    const scrollAmount = 350; // Scroll by one card width + gap
+    prevArrow.addEventListener('click', () => galleryGrid.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
+    nextArrow.addEventListener('click', () => galleryGrid.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
+  }
 
   // Marquee: duplicate content for seamless infinite loop
   document.querySelectorAll('.marquee-track').forEach(track => { track.innerHTML += track.innerHTML; });
