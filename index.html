@@ -1145,24 +1145,29 @@
     100% { left: 100%; opacity: 0; transform: scale(0.5) rotate(360deg); }
   }
 
-  .tstep { position: relative; }
+  .tstep {
+    position: relative; background: var(--white); border-radius: var(--radius); padding: 28px;
+    box-shadow: 0 8px 24px rgba(43,71,128,0.12); transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; flex-direction: column;
+  }
+  .tstep:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(43,71,128,0.16); }
   .tstep .ticon {
-    width: 54px; height: 54px; border-radius: 50%; background: rgba(181,193,220,0.08);
-    border: 1px solid rgba(181,193,220,0.35); display: flex; align-items: center; justify-content: center;
-    margin-bottom: 20px; position: relative; z-index: 1;
+    width: 54px; height: 54px; border-radius: 50%; background: rgba(67,103,170,0.08);
+    border: 1px solid rgba(67,103,170,0.25); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px; position: relative; z-index: 1;
     transition: background 0.4s ease, transform 0.4s cubic-bezier(.2,.8,.2,1), border-color 0.4s ease, box-shadow 0.4s ease;
   }
   .tstep:hover .ticon { background: var(--blue); transform: scale(1.08); border-color: var(--blue); }
-  .tstep .ticon svg { width: 23px; height: 23px; stroke: var(--pale-blue); transition: stroke 0.4s ease; }
+  .tstep .ticon svg { width: 23px; height: 23px; stroke: var(--blue); transition: stroke 0.4s ease; }
   .tstep:hover .ticon svg { stroke: var(--white); }
   /* activated state, fired in sequence as the line reaches each step */
   .tstep.active .ticon { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 6px rgba(67,103,170,0.14); animation: iconPop 0.6s cubic-bezier(.2,.8,.2,1); }
   .tstep.active .ticon svg { stroke: var(--white); }
-  .tstep.active .step-no { color: var(--white); opacity: 1; }
+  .tstep.active .step-no { color: var(--blue); opacity: 1; }
   @keyframes iconPop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
-  .tstep .step-no { font-family: var(--font-title); font-style: italic; font-size: 12px; color: var(--pale-blue); opacity: 0.7; margin-bottom: 6px; display: block; transition: color 0.4s ease, opacity 0.4s ease; }
-  .tstep h3 { color: var(--white); font-size: 17px; margin-bottom: 6px; }
-  .tstep p { color: #a9a9a9; font-size: 13.5px; }
+  .tstep .step-no { font-family: var(--font-title); font-style: italic; font-size: 12px; color: var(--blue); opacity: 0.6; margin-bottom: 8px; display: block; transition: color 0.4s ease, opacity 0.4s ease; }
+  .tstep h3 { color: var(--ink); font-size: 17px; margin-bottom: 8px; font-weight: 600; }
+  .tstep p { color: #666; font-size: 13.5px; }
 
   @media (max-width: 900px) {
     .timeline { grid-template-columns: 1fr 1fr; }
@@ -1187,12 +1192,12 @@
     gap: 22px; overflow-x: auto; padding-bottom: 20px;
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
   }
   .gallery-grid > .gallery-item { scroll-snap-align: start; }
-  .gallery-grid::-webkit-scrollbar { height: 8px; }
-  .gallery-grid::-webkit-scrollbar-track { background: rgba(67,103,170,0.15); border-radius: 10px; }
-  .gallery-grid::-webkit-scrollbar-thumb { background: rgba(67,103,170,0.6); border-radius: 10px; transition: background 0.3s ease; }
-  .gallery-grid::-webkit-scrollbar-thumb:hover { background: rgba(67,103,170,0.8); }
+  .gallery-grid::-webkit-scrollbar { height: 0px; }
+  .gallery-grid::-webkit-scrollbar-track { background: transparent; }
+  .gallery-grid::-webkit-scrollbar-thumb { background: transparent; }
   .gallery-item {
     aspect-ratio: 1/1.05; border-radius: var(--radius); position: relative; overflow: hidden;
     background: linear-gradient(155deg, #dde3f0, var(--pale-blue));
@@ -1223,14 +1228,15 @@
   /* per-ring photo carousel */
   .ring-nav {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-    width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer;
-    background: rgba(255,255,255,0.85); color: var(--ink); display: flex; align-items: center; justify-content: center;
-    font-size: 16px; line-height: 1; opacity: 0; transition: opacity 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(255,255,255,0.95); color: var(--ink); display: flex; align-items: center; justify-content: center;
+    font-size: 20px; line-height: 1; opacity: 0; transition: opacity 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 12px rgba(43,71,128,0.15);
   }
   .gallery-item:hover .ring-nav { opacity: 1; }
-  .ring-nav:hover { background: var(--white); transform: translateY(-50%) scale(1.08); }
-  .ring-nav.prev { left: 10px; }
-  .ring-nav.next { right: 10px; }
+  .ring-nav:hover { background: var(--white); transform: translateY(-50%) scale(1.12); box-shadow: 0 6px 16px rgba(43,71,128,0.25); }
+  .ring-nav.prev { left: 12px; }
+  .ring-nav.next { right: 12px; }
   .ring-dots { position: absolute; top: 14px; bottom: auto; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: 6px; pointer-events: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55)); }
   .ring-dots .dot {
     width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5);
