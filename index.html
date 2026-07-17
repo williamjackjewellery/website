@@ -1244,7 +1244,10 @@
   }
   .ring-dots .dot.active { background: var(--white); transform: scale(1.35); }
 
-  @media (max-width: 560px) { .gallery-grid { grid-auto-columns: minmax(78vw, 78vw); } }
+  @media (max-width: 560px) {
+    .gallery-grid { grid-auto-columns: minmax(78vw, 78vw); }
+    .ring-nav { opacity: 1; }
+  }
 
   /* ---------- REVIEWS — editorial featured quote + selectable list ---------- */
   #testimonials {
