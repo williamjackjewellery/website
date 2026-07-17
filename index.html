@@ -1068,6 +1068,7 @@
     transition: transform 0.5s ease, box-shadow 0.5s ease;
     box-shadow: 0 20px 50px rgba(43,71,128,0.16);
     z-index: 1;
+    min-height: 500px;
   }
   .about-photo:hover { transform: perspective(800px) rotateY(-3deg) rotateX(2deg) translateY(-4px); box-shadow: 0 30px 60px rgba(43,71,128,0.22); }
   .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
@@ -1109,7 +1110,7 @@
 
   @media (max-width: 900px) {
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .about-photo { max-width: 360px; margin: 0 auto; }
+    .about-photo { max-width: 360px; margin: 0 auto; min-height: 420px; }
     .about-watermark { display: none; }
   }
 
@@ -1183,14 +1184,15 @@
     display: grid; grid-auto-flow: column;
     grid-template-rows: auto;
     grid-auto-columns: 300px;
-    gap: 22px; overflow-x: auto; padding-bottom: 16px;
+    gap: 22px; overflow-x: auto; padding-bottom: 20px;
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
   }
   .gallery-grid > .gallery-item { scroll-snap-align: start; }
-  .gallery-grid::-webkit-scrollbar { height: 6px; }
-  .gallery-grid::-webkit-scrollbar-track { background: rgba(67,103,170,0.10); border-radius: 10px; }
-  .gallery-grid::-webkit-scrollbar-thumb { background: rgba(67,103,170,0.4); border-radius: 10px; }
+  .gallery-grid::-webkit-scrollbar { height: 8px; }
+  .gallery-grid::-webkit-scrollbar-track { background: rgba(67,103,170,0.15); border-radius: 10px; }
+  .gallery-grid::-webkit-scrollbar-thumb { background: rgba(67,103,170,0.6); border-radius: 10px; transition: background 0.3s ease; }
+  .gallery-grid::-webkit-scrollbar-thumb:hover { background: rgba(67,103,170,0.8); }
   .gallery-item {
     aspect-ratio: 1/1.05; border-radius: var(--radius); position: relative; overflow: hidden;
     background: linear-gradient(155deg, #dde3f0, var(--pale-blue));
@@ -1252,6 +1254,9 @@
   }
   /* real ring sketches, background removed, floating free in the side gutters */
   .review-diamonds { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  @media (max-width: 900px) {
+    .review-diamonds { display: none; }
+  }
   .rdia {
     position: absolute; height: auto; display: block;
     filter: drop-shadow(0 12px 26px rgba(0,0,0,0.35));
@@ -1266,6 +1271,9 @@
   }
   .dia-pop.in { opacity: 0.96; transform: scale(1) rotate(var(--r, 0deg)); }
   .proc-diamonds { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  @media (max-width: 900px) {
+    .proc-diamonds { display: none; }
+  }
   #process .wrap { position: relative; z-index: 1; }
   #testimonials .wrap { position: relative; z-index: 1; }
   #testimonials .eyebrow { color: var(--pale-blue); }
@@ -1422,7 +1430,7 @@
 
   @media (max-width: 900px) {
     .contact-grid { grid-template-columns: 1fr; gap: 44px; }
-    #contact .sky-panel { position: relative; top: auto; bottom: auto; right: auto; width: 100%; height: 160px; border-radius: var(--radius); margin-bottom: -20px; }
+    #contact .sky-panel { position: relative; top: auto; bottom: auto; right: auto; width: 100%; height: 160px; border-radius: var(--radius); margin-bottom: -20px; display: none; }
     #contact .sky-panel::after { display: none; }
   }
 
